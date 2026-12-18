@@ -8,13 +8,13 @@ Inspect the route produced by a C++ change without leaving VS Code. Build a rout
 
 Install the [VSIX](https://github.com/VVzhong/Routing-Lab/releases/latest/download/routing-lab.vsix) and select **Routing Lab → Open full routing layout · GCD**. This interactive OpenROAD result works in an empty desktop window without Python, WSL, a PDK or a compiler.
 
-![GCD Nangate45 full routing in the original OpenROAD workbench](docs/gcd-nangate45.png)
+![Complete GCD routing on the left and req_rdy with guide regions and vias on the right](docs/gcd-nangate45.png)
 
-**394 routed nets · 1,887 wire segments · 5,595 μm · 2,116 vias · 529 same-layer bends · 0 reported DRC violations.** The screenshot shows the original build view. The bundled viewer uses the same geometry and recorded metrics. It does not rerun the router.
+**394 routed nets · 1,887 wire segments · 5,595 μm · 2,116 vias · 529 same-layer bends · 0 reported DRC violations.** The left panel shows the full layout. The right panel highlights the req_rdy net with global routing guides and vias. The bundled viewer uses the same geometry and recorded metrics. It does not rerun the router.
 
 Scroll to zoom, drag to pan, and select a layer to toggle it. Enter `req_rdy` and press Enter to inspect a net with 108 segments. **Guide** overlays global routing regions. **Vias** toggles contact markers. **Clear → Fit** restores the full layout. To rebuild or open the native GUI, use an OpenROAD checkout as described below. [Data provenance](examples/gcd-nangate45/README.md)
 
-![Inspect req_rdy with global guides and vias enabled](docs/gcd-focus.png)
+[Original workbench screenshot](docs/gcd-workbench.png) · [Single-net detail](docs/gcd-focus.png)
 
 ## Compare algorithms and replay a search
 

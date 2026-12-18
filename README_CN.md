@@ -8,13 +8,13 @@
 
 [下载 VSIX 安装包](https://github.com/VVzhong/Routing-Lab/releases/latest/download/routing-lab.vsix)，安装后点击 VS Code 左侧电路图标，选择 **打开完整布线图 · GCD**。空白窗口就能打开，浏览这份结果不需要 Python、WSL、工艺库或编译器。
 
-![GCD · Nangate45 完整布线图，来自 OpenROAD 实际运行](docs/gcd-nangate45.png)
+![左侧是 GCD 完整布线，右侧是 req_rdy 网络、引导区域与过孔](docs/gcd-nangate45.png)
 
-**394 个布线网络，1,887 段走线，线长 5,595 μm，2,116 个过孔，529 个同层拐点，DRC 违规 0 个。** 上图为原始编译界面。内置示例读取同一次 OpenROAD 实验的几何和统计数据，11.5 秒是当时的详细布线耗时。
+**394 个布线网络，1,887 段走线，线长 5,595 μm，2,116 个过孔，529 个同层拐点，DRC 违规 0 个。** 左侧是完整布线图，右侧是 req_rdy 网络及其引导区域和过孔。内置示例读取同一次 OpenROAD 实验的几何和统计数据，11.5 秒是当时的详细布线耗时。
 
 滚轮缩放，拖动平移，点击下方图层名可单独隐藏某层。输入 `req_rdy` 并回车，可以定位包含 108 段线的网络。点击 **Guide** 叠加全局布线引导区，点击 **过孔** 显示换层位置。按「清除 → 全图」回到总览。如需重新布线或打开原生 GUI，请按下方说明导入 OpenROAD 源码。[数据来源](examples/gcd-nangate45/README.md)
 
-![打开 Guide 与过孔后的 req_rdy 局部走线](docs/gcd-focus.png)
+[原始编译界面截图](docs/gcd-workbench.png) · [单网细节图](docs/gcd-focus.png)
 
 ## 走线对比与搜索回放
 
