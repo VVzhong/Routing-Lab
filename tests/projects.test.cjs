@@ -70,3 +70,21 @@ test("a wire split at an extra point is still the same wire", () => {
   assert.deepEqual(v.reference, []);
   assert.equal(v.shared.length, 2);
 });
+
+test("shipped GCD geometry matches the OpenROAD run", () => {
+  const data = require("../examples/gcd-nangate45/layout.json");
+  const run = require("../examples/gcd-nangate45/run.json");
+  const nets = Object.values(data.nets);
+  const count = (k) => nets.reduce((n, next) => n + next[k].length, 0);
+  assert.equal(nets.length, 394);
+  assert.deepEqual(
+    [nets.length, count("s"), count("v"), count("b")],
+    [run.nets, run.segments, run.vias, run.bends],
+  );
+  assert.ok(nets.every((n) => n.s.length || n.v.length));
+  assert.equal(count("g"), 2612);
+  assert.deepEqual(
+    [run.length, run.vias, run.bends, run.violations],
+    [5595, 2116, 529, 0],
+  );
+});

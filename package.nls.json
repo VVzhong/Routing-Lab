@@ -7,5 +7,6 @@
   "doctor": "Check environment",
   "load": "Import routing result",
   "home": "Get started",
-  "guide": "Read the guide"
+  "guide": "Read the guide",
+  "gcd": "Open full routing layout · GCD"
 }

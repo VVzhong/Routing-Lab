@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.0
+
+- Open a complete OpenROAD GCD / Nangate45 run directly from the Activity Bar, even in a blank or restricted window.
+- Explore all 394 routed signal nets, switch layers, inspect vias and guides, and export the original metrics without external tools.
+
 ## 3.0.0
 
 - Portable project storage and bundled OpenROAD adapter with editable executable and build command.

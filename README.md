@@ -4,12 +4,26 @@
 
 Inspect the route produced by a C++ change without leaving VS Code. Build a router, follow the same net through successive runs, replay recorded search nodes and export measurements. OpenROAD is optional.
 
+## Full routing layout · GCD / Nangate45
+
+Install the [VSIX](https://github.com/VVzhong/Routing-Lab/releases/latest/download/routing-lab.vsix) and select **Routing Lab → Open full routing layout · GCD**. This interactive OpenROAD result works in an empty desktop window without Python, WSL, a PDK or a compiler.
+
+![GCD Nangate45 full routing in the original OpenROAD workbench](docs/gcd-nangate45.png)
+
+**394 routed nets · 1,887 wire segments · 5,595 μm · 2,116 vias · 529 same-layer bends · 0 reported DRC violations.** The screenshot shows the original build view. The bundled viewer uses the same geometry and recorded metrics. It does not rerun the router.
+
+Scroll to zoom, drag to pan, and select a layer to toggle it. Enter `req_rdy` and press Enter to inspect a net with 108 segments. **Guide** overlays global routing regions. **Vias** toggles contact markers. **Clear → Fit** restores the full layout. To rebuild or open the native GUI, use an OpenROAD checkout as described below. [Data provenance](examples/gcd-nangate45/README.md)
+
+![Inspect req_rdy with global guides and vias enabled](docs/gcd-focus.png)
+
+## Compare algorithms and replay a search
+
 ![Routing Lab: the same net using two different turn costs](docs/preview.png)
 
 ## First run
 
-1. In VS Code **Extensions → … → Install from VSIX**, select the release package. Use VS Code 1.95+ on desktop. The viewer and runner need Python 3.10+; a prebuilt router is not bundled.
-2. Pick the circuit icon in the Activity Bar or use **Routing Lab: Explore sample layouts** from the Command Palette. Pick a contest route or guide. These small original files require no compiler. Local file imports use the local Python interpreter.
+1. In VS Code **Extensions → … → Install from VSIX**, select the release package. Use VS Code 1.95+ on desktop. File imports and builds need Python 3.10+; a prebuilt router is not bundled.
+2. Pick the circuit icon in the Activity Bar or use **Routing Lab: Explore sample layouts** from the Command Palette. Pick a contest route or guide. The three small contest/guide files require Python but no compiler. Local file imports use the local Python interpreter.
 3. For a real build, use **Open C++ demo** and choose a parent folder. A new copy of MazeRouter opens. Use **Check environment** to inspect tools. On Windows the sample uses WSL Ubuntu by default, with Python, CMake and a C++17 compiler inside the distribution. For native builds select **Local** in Settings and save. On Linux use the native tools.
 4. In a trusted workspace, choose **Build and route** or press **Ctrl+Shift+B**. Change `turnCost` in `Router.cpp` from 6 to 0, save and repeat. The example produces a 40 μm path with 2 versus 3 same-layer bends. **Compare** overlays the two results. **Replay** plays back recorded expansions, not a running debugger.
 

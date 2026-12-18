@@ -1,7 +1,7 @@
 {
   "name": "openroad-routing-studio",
   "publisher": "local-eda",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "displayName": "Routing Lab",
   "description": "Build routing projects, inspect DEF, guides and contest routes, replay search traces and compare paths.",
   "engines": {
@@ -22,6 +22,11 @@
   },
   "contributes": {
     "commands": [
+      {
+        "command": "orlab.gcd",
+        "title": "%gcd%",
+        "category": "Routing Lab"
+      },
       {
         "command": "orlab.open",
         "title": "%open%",

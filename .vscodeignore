@@ -17,3 +17,6 @@
 **/*.pyc
 examples/MazeRouter/trace.csv
 examples/MazeRouter/routed.def
+!examples/gcd-nangate45/*.json
+!examples/gcd-nangate45/OpenROAD-LICENSE
+!examples/gcd-nangate45/README.md

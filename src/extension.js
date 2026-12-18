@@ -26,6 +26,7 @@ const hash = (s) =>
   crypto.createHash("sha256").update(s).digest("hex").slice(0, 12);
 function recs() {
   const dir = project.dir;
+  if (project.snapshot) return [read(path.join(project.folder, "run.json"))];
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
@@ -76,6 +77,7 @@ function catalog(reason = "ready") {
     distro,
     project: {
       viewer: !!project.viewer,
+      snapshot: !!project.snapshot,
       name: project.name,
       method: project.method,
       legacy: project.legacy,
@@ -178,6 +180,7 @@ function command(importPath) {
 }
 async function build(importPath) {
   if (busy) return;
+  if (project.snapshot) return loadResult(true);
   if (project.viewer && !importPath) return loadResult(false);
   trusted();
   if (
@@ -586,6 +589,7 @@ exports.activate = async (ctx) => {
     }),
   );
   ctx.subscriptions.push(
+    reg("orlab.gcd", showGcd),
     reg("orlab.example", demo),
     reg("orlab.doctor", doctor),
     reg("orlab.load", () => loadResult(false)),
@@ -612,6 +616,7 @@ exports.activate = async (ctx) => {
     getTreeItem: (x) => x,
     getChildren: () =>
       [
+        "gcd",
         "import",
         "example",
         "samples",
@@ -625,6 +630,7 @@ exports.activate = async (ctx) => {
         item.command = { title: labels[id], command: "orlab." + id };
         item.iconPath = new vscode.ThemeIcon(
           [
+            "circuit-board",
             "folder-opened",
             "code",
             "layers",
@@ -692,19 +698,57 @@ async function demo() {
     { forceNewWindow: true },
   );
 }
+// Read the shipped geometry directly, even in a blank or restricted window.
+async function showGcd() {
+  if (busy) return;
+  const dir = asset("examples");
+  const viewer = {
+    id: "bundled-gcd",
+    name: "OpenROAD",
+    method: t("内置版图", "Snapshot"),
+    viewer: true,
+    snapshot: true,
+    folder: path.join(dir, "gcd-nangate45"),
+    dir,
+    cfg: {
+      mode: "native",
+      source: "",
+      build: "",
+      run: "",
+      args: "",
+      units: "2000",
+      cases: "",
+      output: "",
+    },
+  };
+  projects = projects.filter((p) => !p.viewer).concat(viewer);
+  select(viewer);
+  active = "gcd";
+  cases = { gcd: { name: "GCD · Nangate45", input: "" } };
+  track();
+  await show();
+  catalog("project");
+}
 async function loadResult(sample) {
   if (busy) return;
-  trusted();
   let file;
   if (sample) {
+    const full = t(
+      "GCD · Nangate45 — 完整布线图",
+      "GCD · Nangate45 — Full routing layout",
+    );
     const pick = await vscode.window.showQuickPick([
+      full,
       "ISPD 2008 · channels.route",
       "ICCAD 2020 B · floorplan.output",
       "OpenROAD · clock.guide",
     ]);
     if (!pick) return;
+    if (pick === full) return showGcd();
+    trusted();
     file = asset("examples", "contest", pick.split(" · ")[1]);
   } else {
+    trusted();
     const pick = await vscode.window.showOpenDialog({
       canSelectMany: false,
       canSelectFiles: true,

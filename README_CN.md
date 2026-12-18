@@ -4,11 +4,25 @@
 
 在 VS Code 左边改代码，右边看实际走线。支持编译运行、图层开关、搜索回放、同案例两次结果叠加、实验历史与 CSV 导出。
 
+## 完整布线图 · GCD / Nangate45
+
+[下载 VSIX 安装包](https://github.com/VVzhong/Routing-Lab/releases/latest/download/routing-lab.vsix)，安装后点击 VS Code 左侧电路图标，选择 **打开完整布线图 · GCD**。空白窗口就能打开，浏览这份结果不需要 Python、WSL、工艺库或编译器。
+
+![GCD · Nangate45 完整布线图，来自 OpenROAD 实际运行](docs/gcd-nangate45.png)
+
+**394 个布线网络，1,887 段走线，线长 5,595 μm，2,116 个过孔，529 个同层拐点，DRC 违规 0 个。** 上图为原始编译界面。内置示例读取同一次 OpenROAD 实验的几何和统计数据，11.5 秒是当时的详细布线耗时。
+
+滚轮缩放，拖动平移，点击下方图层名可单独隐藏某层。输入 `req_rdy` 并回车，可以定位包含 108 段线的网络。点击 **Guide** 叠加全局布线引导区，点击 **过孔** 显示换层位置。按「清除 → 全图」回到总览。如需重新布线或打开原生 GUI，请按下方说明导入 OpenROAD 源码。[数据来源](examples/gcd-nangate45/README.md)
+
+![打开 Guide 与过孔后的 req_rdy 局部走线](docs/gcd-focus.png)
+
+## 走线对比与搜索回放
+
 ![布线结果对比](docs/preview.png)
 
 ## 从空白窗口开始
 
-1. 在 VS Code 1.95 及以上桌面版的扩展菜单选择「从 VSIX 安装」，选中下载的安装包。安装 Python 3.10 或更高版本。Windows 本地浏览结果依赖本机 Python。
+1. 在 VS Code 1.95 及以上桌面版的扩展菜单选择「从 VSIX 安装」，选中下载的安装包。导入其他文件或编译时需要 Python 3.10 或更高版本。
 2. 点击左侧电路图标的「浏览版图示例」。也可以按 Ctrl+Shift+P 搜索 Routing Lab。三个小型样例只需要 Python，分别是 ISPD 2008、ICCAD 2020 B 和 OpenROAD 风格 Guide。
 3. 想自己改算法，选「打开 C++ 示例」，选择一个存放目录。插件会新建独立副本，不会覆盖同名项目。点击「检查运行环境」。Windows 默认用 WSL Ubuntu，请在该环境中安装 Python、CMake、C++17 编译器；若要用本机环境，请在项目设置里切换并保存。
 4. 在你确认可信的工作区点击「编译并布线」，把 Router.cpp 里的 `turnCost = 6` 改为 `turnCost = 0`，保存后再运行一次。选择「走线对比」：青绿代表当前、橙色代表参考，两次线长都是 40 μm，拐点从 2 个变为 3 个。选择「搜索回放」可以单步查看程序实际记录的搜索节点。

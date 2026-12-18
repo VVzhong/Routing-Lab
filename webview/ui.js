@@ -140,6 +140,8 @@ function receive(m) {
     viewport = false;
     tab = "current";
     guide = false;
+    vias = !info.snapshot;
+    $("via").classList.toggle("active", vias);
     $("guide").classList.remove("active");
     $("setup").hidden = true;
   }
@@ -159,9 +161,13 @@ function receive(m) {
     ? tr("导入布线结果", "Import result")
     : "Ctrl+Shift+B";
   $("gui").hidden = !info.legacy;
-  $("timeLabel").textContent = info.legacy
-    ? tr("DR 秒", "DR s")
-    : tr("运行秒", "Run s");
+  $("log").hidden = !!info.snapshot;
+  $("folder").hidden = !!info.snapshot;
+  document.querySelector("[data-view=compare]").hidden = !!info.snapshot;
+  if (info.snapshot)
+    $("run").title = tr("浏览版图示例", "Explore sample layouts");
+  $("timeLabel").textContent =
+    info.legacy || info.snapshot ? tr("DR 秒", "DR s") : tr("运行秒", "Run s");
   $("source").hidden = !info.legacy && !profile?.source;
   if (
     !info.viewer &&
@@ -216,37 +222,43 @@ function refresh() {
   $("refRow").hidden = tab !== "compare";
   $("badge").textContent =
     cur.nets + tr(" 个布线网络", cur.nets === 1 ? " net" : " nets");
-  $("details").textContent = info.legacy
-    ? cur.layers + "  ·  seed " + cur.seed
-    : cur.layers;
-  $("meta").textContent = !info.legacy
-    ? tr("源码  ", "Source  ") +
-      (cur.source.slice(0, 14) || "—") +
-      tr("    程序  ", "   Program  ") +
-      (cur.binary.slice(0, 14) || "—") +
-      tr(
-        "\n线长统计普通网络的中心线。运行秒不含编译，未报告数据记为 —。",
-        "\nCenterline length. Runtime excludes compilation. Missing measurements are shown as —.",
+  $("details").textContent =
+    info.legacy || info.snapshot
+      ? cur.layers + "  ·  seed " + cur.seed
+      : cur.layers;
+  $("meta").textContent = info.snapshot
+    ? tr(
+        "内置 OpenROAD 运行结果。指标来自该次布线，运行时间不代表本机性能。",
+        "Bundled OpenROAD run. Reported timing is from the original machine.",
       )
-    : tr("已保存 ", "Saved: ") +
-      runs.length +
-      tr(
-        " 次实验　·　点击一条记录查看版图\n当前版本　",
-        " runs · Select a row to open a layout\nCommit  ",
-      ) +
-      cur.commit.slice(0, 9) +
-      tr("　　线程 ", "    Threads ") +
-      cur.threads +
-      tr("　　种子 ", "    Seed ") +
-      cur.seed +
-      tr("\n可执行程序　", "\nExecutable  ") +
-      cur.binary.slice(0, 14) +
-      "　　Guide　" +
-      cur.guide.slice(0, 14) +
-      tr(
-        "\n拐点统计同层两条垂直相交于端点的线段，不含分叉及换层。DR 秒仅计详细布线时间。",
-        "\nBends count orthogonal endpoints on the same layer. DR s only includes detailed routing.",
-      );
+    : !info.legacy
+      ? tr("源码  ", "Source  ") +
+        (cur.source.slice(0, 14) || "—") +
+        tr("    程序  ", "   Program  ") +
+        (cur.binary.slice(0, 14) || "—") +
+        tr(
+          "\n线长统计普通网络的中心线。运行秒不含编译，未报告数据记为 —。",
+          "\nCenterline length. Runtime excludes compilation. Missing measurements are shown as —.",
+        )
+      : tr("已保存 ", "Saved: ") +
+        runs.length +
+        tr(
+          " 次实验　·　点击一条记录查看版图\n当前版本　",
+          " runs · Select a row to open a layout\nCommit  ",
+        ) +
+        cur.commit.slice(0, 9) +
+        tr("　　线程 ", "    Threads ") +
+        cur.threads +
+        tr("　　种子 ", "    Seed ") +
+        cur.seed +
+        tr("\n可执行程序　", "\nExecutable  ") +
+        cur.binary.slice(0, 14) +
+        "　　Guide　" +
+        cur.guide.slice(0, 14) +
+        tr(
+          "\n拐点统计同层两条垂直相交于端点的线段，不含分叉及换层。DR 秒仅计详细布线时间。",
+          "\nBends count orthogonal endpoints on the same layer. DR s only includes detailed routing.",
+        );
   $("rows").replaceChildren();
   for (const a of runs) {
     const tr = $("rows").insertRow();
@@ -327,7 +339,10 @@ function page() {
     vias: tr("过孔", "Vias"),
     bends: tr("同层拐点", "Bends"),
     violations: "DRC",
-    seconds: info.legacy ? tr("DR 秒", "DR s") : tr("运行秒", "Run s"),
+    seconds:
+      info.legacy || info.snapshot
+        ? tr("DR 秒", "DR s")
+        : tr("运行秒", "Run s"),
   })) {
     const d = document.createElement("div"),
       l = document.createElement("small"),
@@ -396,6 +411,8 @@ function updateBusy(m) {
     : tr("▶　编译并布线", "▶ Build and route");
   if (info?.viewer && !m.busy)
     $("run").textContent = tr("＋ 载入结果", "＋ Load result");
+  if (info?.snapshot && !m.busy)
+    $("run").textContent = tr("浏览其他示例", "Explore samples");
   const text = m.output.trim().split("\n").filter(Boolean).pop();
   $("phase").textContent = text || tr("正在编译", "Building");
   if (!m.busy && text) note(text);
