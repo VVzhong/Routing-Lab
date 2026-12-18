@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'"
+    />
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <svg
+          viewBox="0 0 28 28"
+          width="26"
+          height="26"
+          fill="none"
+          stroke="#51e4c2"
+          stroke-width="2.2"
+        >
+          <rect x="2" y="16" width="6" height="6" rx="1" />
+          <rect x="19" y="4" width="6" height="6" rx="1" />
+          <path d="M8 19H14V7H19M5 12V5H10M18 16H23V23H12" /></svg
+        ><strong>Routing Lab</strong><span>Workbench</span>
+      </div>
+      <div class="tools">
+        <button id="source" title="Go to algorithm source">Source</button
+        ><button id="csv">↓ Export CSV</button>
+      </div>
+    </header>
+    <div id="projectline">
+      <div class="id">
+        <select id="projects" aria-label="Project"></select
+        ><span id="environment"></span>
+      </div>
+      <button id="config">Settings</button
+      ><button id="importProject">＋ Import</button>
+    </div>
+    <section id="setup" hidden>
+      <div class="heading">
+        <strong>Run settings</strong><button id="reset">Reset</button>
+      </div>
+      <p id="location"></p>
+      <label
+        >Runtime<select id="mode">
+          <option value="wsl">WSL</option>
+          <option value="native">Local</option>
+        </select></label
+      >
+      <label
+        >Source<input id="sourceFile" placeholder="src/Router.cpp"
+      /></label>
+      <label
+        >Build<textarea
+          rows="2"
+          id="compile"
+          placeholder="One command per line, e.g. make -j3"
+        ></textarea>
+      </label>
+      <label>Run<input id="executable" placeholder="e.g. ./router" /></label>
+      <label
+        >Arguments<input
+          id="args"
+          placeholder='e.g. -i "{input}" -o "{result}/routed.def"'
+      /></label>
+      <label
+        >Test cases<textarea
+          rows="2"
+          id="inputs"
+          placeholder="One file per line. Use {input} in arguments."
+        ></textarea>
+      </label>
+      <label
+        >Output<input id="outFile" placeholder="Auto-detect a new result"
+      /></label>
+      <label>DBU / μm<input id="units" type="number" min="1" /></label>
+      <p>
+        Use double quotes for paths with spaces and / on Windows. {build} and
+        {result} are the build and run folders. Each line launches one program
+        from the project root without a shell.
+      </p>
+      <div class="settingsButtons">
+        <button id="doctor">Check tools</button
+        ><button id="cancel">Cancel</button
+        ><button id="save">Save settings</button>
+      </div>
+    </section>
+    <div class="toolbar">
+      <select id="case" aria-label="Choose a case"></select
+      ><button id="run" title="Ctrl+Shift+B">▶ Build and route</button>
+    </div>
+    <div id="note" hidden></div>
+    <div id="busy" hidden>
+      <span id="phase"></span><button id="logs">Show log</button>
+    </div>
+    <div id="empty" hidden>
+      <strong>Ready to route</strong>
+      <p id="first"></p>
+      <button id="emptyLog">Log</button>
+    </div>
+    <div id="main">
+      <div class="tabs">
+        <button data-view="current" class="on">Layout</button
+        ><button data-view="compare">Compare</button
+        ><button data-view="history">History</button><span id="badge"></span>
+      </div>
+      <div class="selects">
+        <label
+          >Current<select id="current" aria-label="Current run"></select></label
+        ><label id="refRow"
+          >Reference<select id="ref" aria-label="Reference run"></select
+        ></label>
+      </div>
+      <div id="stats"></div>
+      <section id="compare" hidden>
+        <div id="changeInfo"></div>
+        <button id="turn" title="Jump to the next net with changed bends">
+          Find bend changes ›</button
+        ><label><input type="checkbox" id="diff" checked />Changes only</label>
+      </section>
+      <div id="notice"></div>
+      <article id="map">
+        <div id="stage">
+          <canvas id="canvas"></canvas>
+          <div class="float">
+            <button id="plus" title="Zoom in">＋</button
+            ><button id="minus" title="Zoom out">−</button
+            ><button id="fit" title="Fit to view">Fit</button>
+          </div>
+          <small id="scale"></small><small id="coord"></small>
+        </div>
+        <div id="replay" hidden>
+          <button id="play">▶ Replay</button
+          ><input
+            type="range"
+            id="step"
+            min="0"
+            value="0"
+            aria-label="Search step"
+          /><button id="next" title="Step forward">Step</button
+          ><span id="count"></span>
+        </div>
+        <div id="line">
+          <input
+            id="search"
+            placeholder="Enter a net name"
+            list="suggest"
+            autocomplete="off"
+            aria-label="Net name"
+          /><datalist id="suggest"></datalist><button id="locate">Find</button
+          ><button id="clear">Clear</button><button id="guide">Guide</button
+          ><button id="via" class="active">Vias</button>
+        </div>
+        <div id="legend"></div>
+        <div id="netInfo"></div>
+      </article>
+      <section id="history" hidden>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th id="lenlabel">Length μm</th>
+                <th>Vias</th>
+                <th>Bends</th>
+                <th>DRC</th>
+                <th id="timeLabel">DR s</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="meta"></div>
+      </section>
+      <footer>
+        <button id="gui">Native GUI ↗</button
+        ><button id="folder">Results</button><button id="log">Log</button
+        ><span id="details"></span>
+      </footer>
+    </div>
+    <script nonce="__NONCE__">
+      /*CODE*/
+    </script>
+  </body>
+</html>

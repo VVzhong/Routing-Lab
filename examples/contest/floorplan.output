@@ -1,0 +1,9 @@
+NumMovedCellInst 0
+NumRoutes 7
+2 2 1 2 8 1 DATA
+2 8 1 2 8 2 DATA
+2 8 2 7 8 2 DATA
+7 8 2 7 12 2 DATA
+8 2 2 8 6 2 CTRL
+8 6 2 4 6 2 CTRL
+4 6 2 4 12 2 CTRL

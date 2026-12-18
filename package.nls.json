@@ -1,0 +1,11 @@
+{
+  "open": "Open Routing Lab",
+  "import": "Import routing project",
+  "run": "Build and route",
+  "example": "Open C++ demo",
+  "samples": "Explore sample layouts",
+  "doctor": "Check environment",
+  "load": "Import routing result",
+  "home": "Get started",
+  "guide": "Read the guide"
+}

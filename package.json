@@ -1,0 +1,159 @@
+{
+  "name": "openroad-routing-studio",
+  "publisher": "local-eda",
+  "version": "3.0.0",
+  "displayName": "Routing Lab",
+  "description": "Build routing projects, inspect DEF, guides and contest routes, replay search traces and compare paths.",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Browse layouts in restricted mode. Builds and tools require workspace trust."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "orlab.open",
+        "title": "%open%",
+        "category": "Routing Lab"
+      },
+      {
+        "command": "orlab.import",
+        "title": "%import%",
+        "category": "Routing Lab"
+      },
+      {
+        "command": "orlab.run",
+        "title": "%run%",
+        "category": "Routing Lab",
+        "icon": "$(play)"
+      },
+      {
+        "command": "orlab.example",
+        "title": "%example%",
+        "category": "Routing Lab"
+      },
+      {
+        "command": "orlab.samples",
+        "title": "%samples%",
+        "category": "Routing Lab"
+      },
+      {
+        "command": "orlab.doctor",
+        "title": "%doctor%",
+        "category": "Routing Lab"
+      },
+      {
+        "command": "orlab.load",
+        "title": "%load%",
+        "category": "Routing Lab"
+      },
+      {
+        "command": "orlab.guide",
+        "title": "%guide%",
+        "category": "Routing Lab"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "orlab.run",
+        "key": "ctrl+shift+b",
+        "when": "orlab.active && isWorkspaceTrusted"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "orlab.run",
+          "when": "orlab.active && isWorkspaceTrusted && resourceLangId =~ /^(cpp|c|python|tcl)$/",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "routing-lab",
+          "title": "Routing Lab",
+          "icon": "media/board.svg"
+        }
+      ]
+    },
+    "views": {
+      "routing-lab": [
+        {
+          "id": "orlab.start",
+          "name": "%home%"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Routing Lab",
+      "properties": {
+        "routingLab.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "zh"
+          ],
+          "default": "auto",
+          "scope": "application",
+          "description": "Panel language / 实验台语言"
+        },
+        "routingLab.wslDistro": {
+          "type": "string",
+          "default": "Ubuntu",
+          "scope": "application",
+          "description": "WSL distribution / WSL 发行版"
+        },
+        "routingLab.python": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Python executable in the target environment / 目标环境的 Python 可执行文件"
+        }
+      }
+    }
+  },
+  "license": "MIT",
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "VLSI",
+    "EDA",
+    "OpenROAD",
+    "routing",
+    "ISPD"
+  ],
+  "icon": "media/icon.png",
+  "scripts": {
+    "test": "node --test tests/projects.test.cjs && python -m unittest discover -s tests",
+    "package": "vsce package --no-dependencies --out routing-lab.vsix",
+    "format": "prettier --write \"src/*.js\" \"webview/*.{js,css,html}\" \"tests/*.cjs\""
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "prettier": "3.6.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VVzhong/Routing-Lab.git"
+  },
+  "homepage": "https://github.com/VVzhong/Routing-Lab#readme",
+  "bugs": {
+    "url": "https://github.com/VVzhong/Routing-Lab/issues"
+  }
+}

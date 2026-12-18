@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+*.vsix
+.vscode/
+*.zip
+*.log
+.env*
+.runs/
+.DS_Store
+examples/MazeRouter/routed.def
+examples/MazeRouter/trace.csv
+out/

@@ -1,0 +1,52 @@
+name: Publish to Marketplace
+on:
+  workflow_dispatch:
+    inputs:
+      publisher:
+        description: Marketplace publisher ID
+        required: true
+        type: string
+      tag:
+        description: Release tag on main (e.g. v3.0.0)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISHER_ID: ${{ inputs.publisher }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release and publisher
+        shell: bash
+        run: |
+          set -eu
+          [[ "$PUBLISHER_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9-]*$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          ref="refs/tags/$RELEASE_TAG"
+          git merge-base --is-ancestor "$ref" HEAD
+          git checkout --detach "$ref"
+          node -e "if ('v'+require('./package.json').version !== process.env.RELEASE_TAG) process.exit(1)"
+      - run: npm ci
+      - run: npm test
+      - name: Build the Marketplace VSIX
+        run: |
+          npm pkg set "publisher=$PUBLISHER_ID"
+          npm run package
+      - run: npx --no-install vsce publish --oidc --packagePath routing-lab.vsix

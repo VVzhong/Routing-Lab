@@ -1,0 +1,30 @@
+{
+  "gcd": {
+    "name": "GCD · Nangate45",
+    "lef": [
+      "test/Nangate45/Nangate45_tech.lef",
+      "test/Nangate45/Nangate45_stdcell.lef"
+    ],
+    "def": "openroad/drt/test/gcd_nangate45_preroute.def",
+    "layers": "metal2-metal7"
+  },
+  "ispd": {
+    "name": "ISPD 2018 · Sample",
+    "lef": [
+      "openroad/drt/test/testcase/ispd18_sample/ispd18_sample.input.lef"
+    ],
+    "def": "openroad/drt/test/testcase/ispd18_sample/ispd18_sample.input.def",
+    "guide": "openroad/drt/test/testcase/ispd18_sample/ispd18_sample.input.guide",
+    "layers": "Metal1-Metal9"
+  },
+  "obs": {
+    "name": "Obstruction · Sky130 HS",
+    "lef": [
+      "test/sky130hs/sky130hs.tlef",
+      "test/sky130hs/sky130_fd_sc_hs_merged.lef"
+    ],
+    "def": "openroad/drt/test/obstruction.def",
+    "guide": "openroad/drt/test/obstruction.guide",
+    "layers": "met1-met5"
+  }
+}
